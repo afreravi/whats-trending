@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: whats-trending
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: TRENDING_API_TOKEN
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGIN
+        value: https://afreetools.com
+      - key: CACHE_TTL_MINUTES
+        value: "30"
